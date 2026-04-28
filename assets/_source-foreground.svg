@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7DFFC0" stop-opacity="1"/>
+      <stop offset="60%" stop-color="#4AEEA0" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#4AEEA0" stop-opacity="0.85"/>
+    </radialGradient>
+    <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFB3CC"/>
+      <stop offset="100%" stop-color="#FF6B9D"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <!-- Centered glyph at safe area. The viewbox is 1024 so the safe inner
+       region is about 696x696 starting at (164,164). Logo lives in 600x600. -->
+  <g transform="translate(212, 212)">
+    <!-- Frame — rounded square, the "inside" -->
+    <rect x="20" y="20" width="560" height="560" rx="120"
+          fill="#2D2B3A" stroke="#4AEEA0" stroke-width="14"/>
+
+    <!-- Sun glow (soft) -->
+    <circle cx="220" cy="225" r="120" fill="url(#sunGlow)" opacity="0.35" filter="url(#soft)"/>
+    <!-- Sun -->
+    <circle cx="220" cy="225" r="80" fill="url(#sunGlow)"/>
+    <circle cx="220" cy="225" r="80" fill="none" stroke="#7DFFC0" stroke-width="3" opacity="0.6"/>
+
+    <!-- Cloud — three soft scallops -->
+    <g transform="translate(0, 40)">
+      <ellipse cx="280" cy="370" rx="60" ry="48" fill="url(#cloudGrad)"/>
+      <ellipse cx="370" cy="350" rx="80" ry="60" fill="url(#cloudGrad)"/>
+      <ellipse cx="450" cy="380" rx="55" ry="44" fill="url(#cloudGrad)"/>
+      <rect x="220" y="370" width="280" height="50" rx="25" fill="url(#cloudGrad)"/>
+      <!-- highlight -->
+      <ellipse cx="320" cy="345" rx="45" ry="14" fill="#FFB3CC" opacity="0.6"/>
+    </g>
+
+    <!-- Raindrop -->
+    <g transform="translate(330, 480)">
+      <path d="M 30 0 Q 50 30 50 50 Q 50 75 30 75 Q 10 75 10 50 Q 10 30 30 0 Z"
+            fill="#FF6B9D"/>
+      <ellipse cx="22" cy="40" rx="6" ry="14" fill="#FFF7ED" opacity="0.7"/>
+    </g>
+  </g>
+</svg>

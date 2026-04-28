@@ -1,0 +1,29 @@
+node_modules
+dist
+.env
+.env.local
+*.log
+.DS_Store
+*.sqlite
+*.sqlite-journal
+*.db
+.vite
+
+# Android build outputs (keep source, drop build artifacts)
+android/.gradle
+android/build
+android/app/build
+android/local.properties
+android/captures
+android/.idea
+*.apk
+*.aab
+
+# Capacitor's copied web bundle (regenerated on `cap sync`)
+android/app/src/main/assets/public
+
+# Native plugin sync outputs that get regenerated
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+
+out/

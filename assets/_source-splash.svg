@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2732" height="2732" viewBox="0 0 2732 2732">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#3A3550"/>
+      <stop offset="60%" stop-color="#252336"/>
+      <stop offset="100%" stop-color="#16141F"/>
+    </radialGradient>
+    <radialGradient id="sunGlow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7DFFC0"/>
+      <stop offset="100%" stop-color="#4AEEA0"/>
+    </radialGradient>
+    <linearGradient id="cloudGrad2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFB3CC"/>
+      <stop offset="100%" stop-color="#FF6B9D"/>
+    </linearGradient>
+  </defs>
+  <rect width="2732" height="2732" fill="url(#bg)"/>
+
+  <g transform="translate(928.88, 792.28) scale(1.4570666666666667)">
+    <rect x="20" y="20" width="560" height="560" rx="120"
+          fill="#2D2B3A" stroke="#4AEEA0" stroke-width="14"/>
+    <circle cx="220" cy="225" r="80" fill="url(#sunGlow2)"/>
+    <g transform="translate(0, 40)">
+      <ellipse cx="280" cy="370" rx="60" ry="48" fill="url(#cloudGrad2)"/>
+      <ellipse cx="370" cy="350" rx="80" ry="60" fill="url(#cloudGrad2)"/>
+      <ellipse cx="450" cy="380" rx="55" ry="44" fill="url(#cloudGrad2)"/>
+      <rect x="220" y="370" width="280" height="50" rx="25" fill="url(#cloudGrad2)"/>
+    </g>
+    <g transform="translate(330, 480)">
+      <path d="M 30 0 Q 50 30 50 50 Q 50 75 30 75 Q 10 75 10 50 Q 10 30 30 0 Z"
+            fill="#FF6B9D"/>
+    </g>
+  </g>
+
+  <text x="1366" y="1967.04"
+        font-family="Inter, system-ui, sans-serif"
+        font-weight="700"
+        font-size="122.94"
+        letter-spacing="10.928"
+        text-anchor="middle"
+        fill="#4AEEA0"
+        opacity="0.95">
+    INSIDE WEATHER
+  </text>
+  <text x="1366" y="2103.6400000000003"
+        font-family="ui-monospace, Menlo, monospace"
+        font-size="49.175999999999995"
+        letter-spacing="8.196"
+        text-anchor="middle"
+        fill="#9B96B0">
+    // what's the forecast in there today?
+  </text>
+</svg>
