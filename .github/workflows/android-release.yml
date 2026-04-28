@@ -1,0 +1,156 @@
+name: Release Android APK
+
+# Triggered by:
+#   - Pushing a git tag matching v* (e.g. `git tag v0.1.0 && git push origin v0.1.0`)
+#   - Manually clicking "Run workflow" in the Actions tab (with optional version input)
+#
+# Produces a permanent GitHub Release with the APK attached.
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version tag for this release (e.g. v0.1.1). Leave blank to auto-name as v-run-<number>."
+        required: false
+        default: ""
+      notes:
+        description: "Optional release notes (markdown). Leave blank to auto-generate from recent commits."
+        required: false
+        default: ""
+
+permissions:
+  contents: write   # needed to create releases and push tags
+
+jobs:
+  release:
+    name: Build + publish release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history so we can summarize recent commits
+
+      - name: Resolve version
+        id: ver
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            VERSION="${GITHUB_REF#refs/tags/}"
+            echo "From git tag: $VERSION"
+          elif [ -n "${{ github.event.inputs.version }}" ]; then
+            VERSION="${{ github.event.inputs.version }}"
+            echo "From manual input: $VERSION"
+          else
+            VERSION="v-run-${{ github.run_number }}"
+            echo "Auto-named: $VERSION"
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Resolved version: $VERSION"
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install npm deps
+        run: npm ci
+
+      - name: Build web bundle
+        run: npm run build:web
+
+      - name: Sync Capacitor
+        run: npx cap sync android
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('android/**/*.gradle*', 'android/**/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+        working-directory: android
+
+      - name: Build debug APK
+        run: ./gradlew assembleDebug --no-daemon
+        working-directory: android
+
+      - name: Stage APK
+        run: |
+          mkdir -p out
+          cp android/app/build/outputs/apk/debug/app-debug.apk \
+             "out/inside-weather-${{ steps.ver.outputs.version }}.apk"
+          ls -lh out/
+
+      - name: Generate release notes
+        id: notes
+        run: |
+          if [ -n "${{ github.event.inputs.notes }}" ]; then
+            echo "Using manual notes"
+            cat <<'EOF' > out/notes.md
+          ${{ github.event.inputs.notes }}
+          EOF
+          else
+            echo "Auto-generating notes from commits"
+            LAST_TAG=$(git describe --tags --abbrev=0 HEAD^ 2>/dev/null || echo "")
+            if [ -n "$LAST_TAG" ]; then
+              RANGE="${LAST_TAG}..HEAD"
+              HEADER="### Changes since ${LAST_TAG}"
+            else
+              RANGE="HEAD"
+              HEADER="### Initial release"
+            fi
+            {
+              echo "## Inside Weather ${{ steps.ver.outputs.version }}"
+              echo ""
+              echo "$HEADER"
+              echo ""
+              git log "$RANGE" --pretty="- %s (%h)" --no-merges | head -30
+              echo ""
+              echo "---"
+              echo ""
+              echo "**To install:**"
+              echo "1. Download the \`.apk\` below on your phone"
+              echo "2. Tap to install (you may need to grant 'install from unknown sources' to your browser/files app)"
+              echo "3. Open Inside Weather"
+              echo ""
+              echo "Built from \`${GITHUB_SHA::7}\`."
+            } > out/notes.md
+          fi
+          cat out/notes.md
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.version }}
+          name: Inside Weather ${{ steps.ver.outputs.version }}
+          body_path: out/notes.md
+          files: out/inside-weather-${{ steps.ver.outputs.version }}.apk
+          draft: false
+          prerelease: false
+          # Auto-create the tag if it doesn't exist (for workflow_dispatch path)
+          generate_release_notes: false
+
+      - name: Build summary
+        run: |
+          echo "## Released ${{ steps.ver.outputs.version }} 🌤️" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Download from the [Releases page](https://github.com/${{ github.repository }}/releases/tag/${{ steps.ver.outputs.version }})." >> $GITHUB_STEP_SUMMARY

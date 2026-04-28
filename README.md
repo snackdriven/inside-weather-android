@@ -8,13 +8,33 @@ Web sibling repo: [snackdriven/inside-weather](https://github.com/snackdriven/in
 
 ## Get the APK
 
-Every push to `main` triggers a [GitHub Actions build](../../actions/workflows/android-apk.yml). When it finishes:
+Releases live on the [**Releases**](../../releases) page. Each one has a permanent download URL and never expires.
 
-1. Open the run, scroll down to **Artifacts**
-2. Download `inside-weather-apk`
-3. Transfer the `.apk` to your phone (Drive, AirDroid, USB, however)
-4. On your phone, enable **Install unknown apps** for whichever app opens it (Files, Drive, etc.)
-5. Tap the APK, install. Done.
+### Easiest path: download the latest release
+
+1. Open [Releases](../../releases) on your phone
+2. Tap the `.apk` file to download
+3. Tap it to install (you may need to enable "install from unknown sources" for your browser the first time)
+4. Done
+
+### Cutting a new release
+
+Two ways to trigger a release build:
+
+**Tag a commit** (recommended for real versions):
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+**Manual trigger** (no tag needed): go to [Actions → Release Android APK](../../actions/workflows/android-release.yml) → "Run workflow". Optionally provide a version name like `v0.1.1-test` and custom release notes.
+
+Either way: ~3.5 min later, the new release is live with the APK attached.
+
+### Sanity-check builds (every push)
+
+Every push to `main` also runs the [build workflow](../../actions/workflows/android-apk.yml) which produces an APK as a workflow artifact (expires after 30 days). Useful for testing in-progress changes without cutting a release.
 
 ## Architecture
 
