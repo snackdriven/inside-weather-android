@@ -69,6 +69,9 @@ jobs:
       - name: Install npm deps
         run: npm ci
 
+      - name: Verify asset parser compatibility
+        run: npm run test:asset-parser
+
       - name: Build web bundle
         run: npm run build:web
 

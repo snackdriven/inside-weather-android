@@ -12,7 +12,8 @@
     "assets": "node scripts/generate-assets.mjs && capacitor-assets generate --android",
     "start": "NODE_ENV=production node dist/index.cjs",
     "check": "tsc",
-    "db:push": "drizzle-kit push"
+    "db:push": "drizzle-kit push",
+    "test:asset-parser": "node --test scripts/asset-parser.test.cjs"
   },
   "dependencies": {
     "@capacitor-community/sqlite": "^9.0.0",
@@ -112,6 +113,9 @@
   "overrides": {
     "drizzle-kit": {
       "@esbuild-kit/esm-loader": "npm:tsx@^4.20.4"
+    },
+    "@capacitor/assets": {
+      "node-html-parser": "^9.0.23"
     }
   },
   "engines": {
