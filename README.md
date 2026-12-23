@@ -6,6 +6,10 @@ This is the Android (Capacitor) build of [Inside Weather](https://github.com/sna
 
 Web sibling repo: [snackdriven/inside-weather](https://github.com/snackdriven/inside-weather)
 
+## Build requirements
+
+The Capacitor 9 app requires Android 8.0 (API 26) or newer. Development and CI use Node.js 24+, JDK 21, Android SDK 37, and Gradle 9.8.2. SQLite uses the matching Capacitor 9 plugin. The app ID and existing on-device database remain unchanged; test upgrades on a device before publishing a release APK.
+
 ## Get the APK
 
 Releases live on the [**Releases**](../../releases) page. Each one has a permanent download URL and never expires.

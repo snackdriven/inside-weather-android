@@ -57,17 +57,22 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Set up Node 20
+      - name: Set up Node 24
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
           cache: npm
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: Install npm deps
         run: npm ci
+
+      - name: Verify asset parser compatibility
+        run: npm run test:asset-parser
 
       - name: Build web bundle
         run: npm run build:web
